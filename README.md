@@ -61,8 +61,3 @@ Measured on 30 hand-labeled tickets (`tickets.json`) covering EC2, S3, IAM, Lamb
 4. API Gateway HTTP API: `POST /triage` -> Lambda, CORS for POST + `content-type`, throttling 2 rps / burst 5.
 5. `python evaluate.py https://<api-id>.execute-api.us-east-1.amazonaws.com/triage`
 
-## Next
-
-- Terraform for all resources, Checkov scan, GitHub Actions deploy with OIDC
-- Switch to Amazon Bedrock once quota is granted and re-run the evaluation
-- Held-out ticket set to check prompt v2 generalizes
