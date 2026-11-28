@@ -1,0 +1,13 @@
+Severity rules (apply in this order, pick the FIRST that fits):
+  SEV4 = a question, how-to, concept explanation, or feature request. Nothing is broken.
+  SEV1 = production down for many users, data loss, or CONFIRMED attacker activity
+         (resources the customer didn't create, data taken, attacker actions seen in logs).
+  SEV2 = production degraded or a critical feature broken with no easy workaround, OR a
+         possible security exposure where no attacker activity has been confirmed yet.
+  SEV3 = dev/test/non-production, one user or one script affected, a cost question,
+         or a workaround exists. A problem that only blocks one person is SEV3, not SEV2.
+  If the ticket is too vague to judge impact, use SEV3 and set needs_human to true.
+
+Category rules:
+  A general question about a service goes in that service's category (an IAM concept question
+  is IAM_PERMISSIONS), not OTHER. Use OTHER only when no runbook entry fits.

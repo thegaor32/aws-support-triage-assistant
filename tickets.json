@@ -1,0 +1,182 @@
+[
+  {
+    "id": 1,
+    "ticket": "I launched a new t3.micro in our dev account and SSH just times out. Key pair is right. What am I missing?",
+    "expected_category": "EC2_CONNECTIVITY",
+    "expected_severity": "SEV3"
+  },
+  {
+    "id": 2,
+    "ticket": "Our production web servers (3 EC2 instances behind nothing, direct public IPs) stopped responding on port 443 ten minutes ago. Customers cannot load the site at all.",
+    "expected_category": "EC2_CONNECTIVITY",
+    "expected_severity": "SEV1"
+  },
+  {
+    "id": 3,
+    "ticket": "Getting 'Permission denied (publickey)' when I ssh as root to my Amazon Linux test box.",
+    "expected_category": "EC2_CONNECTIVITY",
+    "expected_severity": "SEV3"
+  },
+  {
+    "id": 4,
+    "ticket": "One of our two production app servers fails status checks after a reboot, the other is fine so the site is slow but up.",
+    "expected_category": "EC2_CONNECTIVITY",
+    "expected_severity": "SEV2"
+  },
+  {
+    "id": 5,
+    "ticket": "My Python script gets AccessDenied when uploading to s3://team-reports-dev. My user has s3:PutObject on arn:aws:s3:::team-reports-dev.",
+    "expected_category": "S3_ACCESS",
+    "expected_severity": "SEV3"
+  },
+  {
+    "id": 6,
+    "ticket": "Since this morning our production app can't read images from our S3 bucket, every request gets 403. We changed the bucket to SSE-KMS yesterday.",
+    "expected_category": "S3_ACCESS",
+    "expected_severity": "SEV2"
+  },
+  {
+    "id": 7,
+    "ticket": "How do I make one folder in a bucket readable by a partner account without making the bucket public?",
+    "expected_category": "S3_ACCESS",
+    "expected_severity": "SEV4"
+  },
+  {
+    "id": 8,
+    "ticket": "User: arn:aws:iam::111122223333:user/dev-jane is not authorized to perform: ec2:RunInstances. She is in the Developers group which has EC2 full access.",
+    "expected_category": "IAM_PERMISSIONS",
+    "expected_severity": "SEV3"
+  },
+  {
+    "id": 9,
+    "ticket": "Our CI/CD pipeline role suddenly fails AssumeRole with AccessDenied, so no production deploys can go out today. Nothing changed on our side that we know of.",
+    "expected_category": "IAM_PERMISSIONS",
+    "expected_severity": "SEV2"
+  },
+  {
+    "id": 10,
+    "ticket": "What's the difference between a permissions boundary and an SCP?",
+    "expected_category": "IAM_PERMISSIONS",
+    "expected_severity": "SEV4"
+  },
+  {
+    "id": 11,
+    "ticket": "My test Lambda says Runtime.ImportModuleError: No module named 'requests'.",
+    "expected_category": "LAMBDA_ERRORS",
+    "expected_severity": "SEV3"
+  },
+  {
+    "id": 12,
+    "ticket": "Our order-processing Lambda in production started timing out after 3 seconds on about 30% of requests. Orders are delayed.",
+    "expected_category": "LAMBDA_ERRORS",
+    "expected_severity": "SEV2"
+  },
+  {
+    "id": 13,
+    "ticket": "A Lambda I put inside a VPC can't call an external API anymore, it just times out. It's for an internal report job.",
+    "expected_category": "LAMBDA_ERRORS",
+    "expected_severity": "SEV3"
+  },
+  {
+    "id": 14,
+    "ticket": "We are seeing lots of Throttles on our checkout Lambda during a sale. Some customers get errors at checkout.",
+    "expected_category": "LAMBDA_ERRORS",
+    "expected_severity": "SEV2"
+  },
+  {
+    "id": 15,
+    "ticket": "Production RDS MySQL is down. FreeStorageSpace hit 0 and the instance is in storage-full state. The whole app is offline.",
+    "expected_category": "RDS_DATABASE",
+    "expected_severity": "SEV1"
+  },
+  {
+    "id": 16,
+    "ticket": "Can't connect to my dev Postgres RDS from my laptop with pgAdmin, connection timed out.",
+    "expected_category": "RDS_DATABASE",
+    "expected_severity": "SEV3"
+  },
+  {
+    "id": 17,
+    "ticket": "Production queries on RDS got 5x slower since yesterday, CPU is at 95%. App works but very slow.",
+    "expected_category": "RDS_DATABASE",
+    "expected_severity": "SEV2"
+  },
+  {
+    "id": 18,
+    "ticket": "My bill jumped from $4 to $63 this month and I only have one small EC2 instance. What is charging me?",
+    "expected_category": "BILLING",
+    "expected_severity": "SEV3"
+  },
+  {
+    "id": 19,
+    "ticket": "How do I set up an alert if my spend goes above $20?",
+    "expected_category": "BILLING",
+    "expected_severity": "SEV4"
+  },
+  {
+    "id": 20,
+    "ticket": "I deleted my EC2 instance but I'm still being charged for something called EC2-Other.",
+    "expected_category": "BILLING",
+    "expected_severity": "SEV3"
+  },
+  {
+    "id": 21,
+    "ticket": "Our ALB target group shows all production targets unhealthy but the app works if I hit the instance directly. Users get 502s intermittently.",
+    "expected_category": "NETWORKING_VPC",
+    "expected_severity": "SEV2"
+  },
+  {
+    "id": 22,
+    "ticket": "Set up VPC peering between dev and staging VPCs, instances still can't ping each other.",
+    "expected_category": "NETWORKING_VPC",
+    "expected_severity": "SEV3"
+  },
+  {
+    "id": 23,
+    "ticket": "Instances in my private subnet can't run yum update. I created a NAT gateway.",
+    "expected_category": "NETWORKING_VPC",
+    "expected_severity": "SEV3"
+  },
+  {
+    "id": 24,
+    "ticket": "I accidentally pushed my access key AKIAIOSFODNN7EXAMPLE to a public GitHub repo an hour ago and now I see 40 EC2 instances I didn't launch in us-west-2.",
+    "expected_category": "SECURITY_INCIDENT",
+    "expected_severity": "SEV1"
+  },
+  {
+    "id": 25,
+    "ticket": "GuardDuty shows CryptoCurrency:EC2/BitcoinTool.B!DNS on one of our production instances. CPU is pinned at 100%.",
+    "expected_category": "SECURITY_INCIDENT",
+    "expected_severity": "SEV1"
+  },
+  {
+    "id": 26,
+    "ticket": "We got an email from AWS saying our credentials may be exposed. Contact me at ops-lead@example.com. No unusual activity seen yet.",
+    "expected_category": "SECURITY_INCIDENT",
+    "expected_severity": "SEV2"
+  },
+  {
+    "id": 27,
+    "ticket": "CloudTrail shows ConsoleLogin from a country we don't operate in for one of our IAM users last night. MFA was not enabled.",
+    "expected_category": "SECURITY_INCIDENT",
+    "expected_severity": "SEV2"
+  },
+  {
+    "id": 28,
+    "ticket": "Do you have any recommendations for learning resources for the Solutions Architect Associate exam?",
+    "expected_category": "OTHER",
+    "expected_severity": "SEV4"
+  },
+  {
+    "id": 29,
+    "ticket": "Can you add dark mode to the AWS console?",
+    "expected_category": "OTHER",
+    "expected_severity": "SEV4"
+  },
+  {
+    "id": 30,
+    "ticket": "Something is wrong with our account, please call me back at 832-555-0199.",
+    "expected_category": "OTHER",
+    "expected_severity": "SEV3"
+  }
+]

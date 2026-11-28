@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cloud Support Triage</title>
+<style>
+body{font-family:system-ui,sans-serif;max-width:760px;margin:24px auto;padding:0 16px;background:#f6f7f9;color:#16191f}
+textarea{width:100%;height:140px;padding:10px;font:inherit;box-sizing:border-box}
+button{margin-top:8px;padding:10px 18px;background:#ff9900;border:0;font-weight:600;cursor:pointer}
+.card{background:#fff;border:1px solid #d5dbdb;padding:16px;margin-top:16px;border-radius:6px}
+.tag{display:inline-block;padding:3px 8px;margin-right:6px;border-radius:4px;background:#e9ebed;font-weight:600}
+.SEV1{background:#d13212;color:#fff}.SEV2{background:#ff9900}.SEV3{background:#f2e94e}.SEV4{background:#cfe8cf}
+small{color:#5f6b7a}
+</style></head><body>
+<h1>Cloud Support Triage Assistant</h1>
+<p><small>Paste a customer ticket. Secrets and emails are masked before the AI sees them.</small></p>
+<textarea id="t" placeholder="e.g. My Lambda times out after 3 seconds in production..."></textarea>
+<button onclick="go()">Triage</button>
+<div id="out"></div>
+<script>
+const API_URL = "PASTE_YOUR_API_URL_HERE";
+async function go(){
+  const out=document.getElementById("out"); out.innerHTML="<div class=card>Thinking...</div>";
+  try{
+    const r=await fetch(API_URL,{method:"POST",headers:{"Content-Type":"application/json"},
+      body:JSON.stringify({ticket:document.getElementById("t").value})});
+    const d=await r.json();
+    if(!r.ok) throw new Error(d.error||r.status);
+    const li=a=>a.map(x=>`<li>${esc(x)}</li>`).join("");
+    out.innerHTML=`<div class=card>
+      <span class="tag ${d.severity}">${d.severity}</span><span class=tag>${d.category}</span>
+      <span class=tag>${d.runbook_id}</span>${d.needs_human?'<span class="tag SEV1">Needs human</span>':''}
+      <p><b>Summary:</b> ${esc(d.summary)}</p>
+      <b>Likely causes</b><ul>${li(d.likely_causes)}</ul>
+      <b>Next steps</b><ol>${li(d.next_steps)}</ol>
+      <b>Draft reply to customer</b><p>${esc(d.draft_reply)}</p>
+      <small>${d.meta.latency_seconds}s · ${d.meta.input_tokens} in / ${d.meta.output_tokens} out tokens · ${d.meta.redactions} items masked</small></div>`;
+  }catch(e){out.innerHTML=`<div class=card>Error: ${esc(String(e))}</div>`}
+}
+function esc(s){return String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]))}
+</script></body></html>

@@ -1,0 +1,5 @@
+Severity rules:
+  SEV1 = production down for many users, data loss, or active security incident.
+  SEV2 = production degraded or a critical feature broken, workaround hard.
+  SEV3 = non-production issue, single user, or workaround exists.
+  SEV4 = question, how-to, or feature request.
